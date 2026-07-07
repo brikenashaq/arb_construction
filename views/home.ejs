@@ -1,0 +1,166 @@
+<%- include('partials/head', { pageTitle: t('meta.homeTitle') }) %>
+
+<section id="home">
+  <div class="hero-bg" style="background-image: url('/images/home/hero-bg.jpg');"></div>
+  <div class="container" style="position:relative; z-index:2; display:flex; flex-direction:column; min-height: calc(100vh - 120px); justify-content:center;">
+    <div class="hero-content">
+      <div class="hero-badge"><%= t('home.heroBadge') %></div>
+      <h1 class="hero-title"><%= t('home.heroTitleLine1') %><br/><%= t('home.heroTitleLine2') %> <span><%= t('home.heroTitleAccent') %></span></h1>
+      <p class="hero-desc"><%= t('home.heroDesc') %></p>
+      <div class="hero-buttons">
+        <a href="/materials" class="btn-primary"><%= t('home.ourMaterials') %></a>
+        <a href="/contact" class="btn-secondary"><%= t('home.getQuote') %></a>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-number">30+</span>
+        <span class="stat-label"><%= t('home.yearsExperience') %></span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">6.6K</span>
+        <span class="stat-label"><%= t('home.satisfiedClients') %></span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">100+</span>
+        <span class="stat-label"><%= t('home.productsAvailable') %></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="about-text">
+      <span class="section-tag"><%= t('home.whoWeAre') %></span>
+      <h2 class="section-title"><%= t('home.aboutTitleLine1') %><br/><%= t('home.aboutTitleLine2') %></h2>
+      <div class="section-line"></div>
+      <p><%= t('home.aboutP1') %></p>
+      <p><%= t('home.aboutP2') %></p>
+
+      <div class="about-features">
+        <div class="feature-card">
+          <h4><%= t('home.qualityMaterials') %></h4>
+          <p><%= t('home.qualityMaterialsDesc') %></p>
+        </div>
+        <div class="feature-card">
+          <h4><%= t('home.fastDelivery') %></h4>
+          <p><%= t('home.fastDeliveryDesc') %></p>
+        </div>
+        <div class="feature-card">
+          <h4><%= t('home.expertAdvice') %></h4>
+          <p><%= t('home.expertAdviceDesc') %></p>
+        </div>
+        <div class="feature-card">
+          <h4><%= t('home.trustedSince') %></h4>
+          <p><%= t('home.trustedSinceDesc') %></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-visual">
+      <div class="about-img-box">
+        <img src="/images/home/about.jpg" alt="<%= t('home.whoWeAre') %>" class="about-img">
+        <div class="about-badge">
+          <strong>30+</strong>
+          <span><%= t('home.yearsOfTrust') %></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="products">
+  <div class="container">
+    <div class="products-header">
+      <div>
+        <span class="section-tag"><%= t('home.whatWeOffer') %></span>
+        <h2 class="section-title"><%= t('home.materialsServicesTitleLine1') %><br/><%= t('home.materialsServicesTitleLine2') %></h2>
+        <div class="section-line"></div>
+      </div>
+      <a href="/materials" class="btn-primary"><%= t('home.viewAllMaterials') %></a>
+    </div>
+
+    <div class="products-grid">
+      <% featuredMaterials.forEach(material => { %>
+        <a href="/materials/<%= material.id %>" class="product-card" style="text-decoration: none; color: inherit; display: block;">
+          <div class="product-img">
+            <div class="product-img-bg" style="<%= material.imageUrl ? `background-image: url('${material.imageUrl}')` : '' %>">
+              <% if (!material.imageUrl) { %>
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+              <% } %>
+            </div>
+            <div class="product-overlay"><span><%= t('home.viewDetails') %></span></div>
+          </div>
+          <div class="product-info">
+            <h3><%= material.name %></h3>
+            <p><%= material.description %></p>
+            <span class="product-tag"><%= material.inStock ? t('home.inStock') : t('home.inquire') %></span>
+          </div>
+        </a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="container">
+    <span class="section-tag"><%= t('home.whyChooseUs') %></span>
+    <h2 class="section-title"><%= t('home.whatSetsUsApartLine1') %><br/><%= t('home.whatSetsUsApartLine2') %></h2>
+    <div class="section-line"></div>
+
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15l-3.5 1.8.7-3.9-2.8-2.7 3.9-.6L12 6l1.7 3.6 3.9.6-2.8 2.7.7 3.9z"/><circle cx="12" cy="12" r="10"/></svg>
+        </div>
+        <h3><%= t('home.whyExperienceTitle') %></h3>
+        <p><%= t('home.whyExperienceDesc') %></p>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
+        <h3><%= t('home.whyQualityTitle') %></h3>
+        <p><%= t('home.whyQualityDesc') %></p>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        </div>
+        <h3><%= t('home.whySelectionTitle') %></h3>
+        <p><%= t('home.whySelectionDesc') %></p>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <h3><%= t('home.whyServiceTitle') %></h3>
+        <p><%= t('home.whyServiceDesc') %></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="container">
+    <span class="section-tag"><%= t('home.ourProjects') %></span>
+    <h2 class="section-title"><%= t('home.projectGalleryTitle') %></h2>
+    <div class="section-line"></div>
+
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <img src="/images/home/project-1.jpg" alt="Project 1">
+      </div>
+      <div class="gallery-item">
+        <img src="/images/home/project-2.jpg" alt="Project 2">
+      </div>
+      <div class="gallery-item">
+        <img src="/images/home/project-3.jpg" alt="Project 3">
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

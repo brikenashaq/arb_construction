@@ -1,0 +1,39 @@
+<%- include('partials/adminHead', { pageTitle: 'Projects – Admin' }) %>
+
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+  <h2 class="section-title" style="font-size:1.8rem; margin-bottom:0;">Projects</h2>
+  <a href="/admin/projects/new" class="btn-primary">+ Add Project</a>
+</div>
+
+<div class="admin-card">
+  <table class="admin-table">
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Location</th>
+        <th>Completed</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% projects.forEach(project => { %>
+        <tr>
+          <td><%= project.title %></td>
+          <td><%= project.location || '—' %></td>
+          <td><%= project.completedAt ? project.completedAt.getFullYear() : '—' %></td>
+          <td>
+            <a href="/admin/projects/<%= project.id %>/edit" class="btn-small btn-edit">Edit</a>
+            <form method="POST" action="/admin/projects/<%= project.id %>/delete" style="display:inline;" onsubmit="return confirm('Delete this project?');">
+              <button type="submit" class="btn-small btn-delete">Delete</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+      <% if (projects.length === 0) { %>
+        <tr><td colspan="4" style="color:#888;">No projects yet. Click "Add Project" to create one.</td></tr>
+      <% } %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('partials/adminFooter') %>

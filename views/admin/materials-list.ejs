@@ -1,0 +1,41 @@
+<%- include('partials/adminHead', { pageTitle: 'Materials – Admin' }) %>
+
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+  <div>
+    <h2 class="section-title" style="font-size:1.8rem; margin-bottom:0;">Materials</h2>
+  </div>
+  <a href="/admin/materials/new" class="btn-primary">+ Add Material</a>
+</div>
+
+<div class="admin-card">
+  <table class="admin-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Category</th>
+        <th>In Stock</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% materials.forEach(material => { %>
+        <tr>
+          <td><%= material.name %></td>
+          <td><%= material.category.name %></td>
+          <td><%= material.inStock ? 'Yes' : 'No' %></td>
+          <td>
+            <a href="/admin/materials/<%= material.id %>/edit" class="btn-small btn-edit">Edit</a>
+            <form method="POST" action="/admin/materials/<%= material.id %>/delete" style="display:inline;" onsubmit="return confirm('Delete this material?');">
+              <button type="submit" class="btn-small btn-delete">Delete</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+      <% if (materials.length === 0) { %>
+        <tr><td colspan="4" style="color:#888;">No materials yet. Click "Add Material" to create one.</td></tr>
+      <% } %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('partials/adminFooter') %>

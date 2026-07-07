@@ -1,0 +1,90 @@
+// Prisma schema for ARB Construction MK
+// Run `npx prisma migrate dev` after setting DATABASE_URL in .env
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// Admin users who can log into the admin panel to manage content
+model AdminUser {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+}
+
+// Categories for materials (e.g. "Building Materials", "Heating Pellets")
+model MaterialCategory {
+  id        Int        @id @default(autoincrement())
+  name      String
+  nameMk    String?
+  nameSq    String?
+  slug      String     @unique
+  icon      String?    // emoji or icon class, e.g. "🧱"
+  sortOrder Int        @default(0)
+  materials Material[]
+  createdAt DateTime   @default(now())
+}
+
+// Individual materials/products listed under a category
+model Material {
+  id            Int               @id @default(autoincrement())
+  name          String
+  nameMk        String?
+  nameSq        String?
+  description   String            @db.Text
+  descriptionMk String?           @db.Text
+  descriptionSq String?           @db.Text
+  imageUrl      String?
+  inStock       Boolean           @default(true)
+  category      MaterialCategory  @relation(fields: [categoryId], references: [id])
+  categoryId    Int
+  sortOrder     Int               @default(0)
+  images        MaterialImage[]
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+}
+
+model MaterialImage {
+  id         Int      @id @default(autoincrement())
+  imageUrl   String
+  material   Material @relation(fields: [materialId], references: [id], onDelete: Cascade)
+  materialId Int
+  sortOrder  Int      @default(0)
+  createdAt  DateTime @default(now())
+}
+
+// Past completed projects shown in the portfolio gallery
+model Project {
+  id            Int      @id @default(autoincrement())
+  title         String
+  titleMk       String?
+  titleSq       String?
+  description   String   @db.Text
+  descriptionMk String?  @db.Text
+  descriptionSq String?  @db.Text
+  imageUrl    String?
+  location    String?
+  completedAt DateTime?
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// Contact form submissions from site visitors
+model ContactSubmission {
+  id          Int      @id @default(autoincrement())
+  firstName   String
+  lastName    String
+  email       String
+  phone       String?
+  interest    String?  // category they selected, e.g. "Heating Pellets"
+  message     String   @db.Text
+  isRead      Boolean  @default(false)
+  createdAt   DateTime @default(now())
+}

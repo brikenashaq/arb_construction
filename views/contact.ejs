@@ -1,0 +1,108 @@
+<%- include('partials/head', { pageTitle: t('meta.contactTitle') }) %>
+
+<div class="page-header">
+  <div class="container">
+    <span class="section-tag"><%= t('contact.tag') %></span>
+    <h2 class="section-title"><%= t('contact.title') %></h2>
+    <div class="section-line"></div>
+  </div>
+</div>
+
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div class="contact-item-text">
+            <strong><%= t('contact.phone') %></strong>
+            <a href="tel:070342555">070 342 555</a>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div class="contact-item-text">
+            <strong><%= t('contact.email') %></strong>
+            <a href="mailto:arb_construction@yahoo.com">arb_construction@yahoo.com</a>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div class="contact-item-text">
+            <strong><%= t('contact.workingHours') %></strong>
+            <span><%= t('contact.hoursValue') %></span>
+          </div>
+        </div>
+
+        <div class="social-links">
+          <a href="https://www.facebook.com/p/ARB-Construction-MK-100088269997454/" target="_blank" class="social-link" title="Facebook">
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <h3><%= t('contact.sendMessage') %></h3>
+
+        <% if (typeof success !== 'undefined' && success) { %>
+          <div class="form-success"><%= t('contact.success') %></div>
+        <% } %>
+
+        <% if (typeof errors !== 'undefined' && errors && errors.length > 0) { %>
+          <div class="form-error">
+            <% errors.forEach(err => { %>
+              <div><%= err.msg %></div>
+            <% }) %>
+          </div>
+        <% } %>
+
+        <form method="POST" action="/contact">
+          <div class="form-row">
+            <div class="form-group">
+              <label><%= t('contact.firstName') %></label>
+              <input type="text" name="firstName" placeholder="<%= t('contact.placeholderFirstName') %>" value="<%= typeof formData !== 'undefined' ? formData.firstName || '' : '' %>" required/>
+            </div>
+            <div class="form-group">
+              <label><%= t('contact.lastName') %></label>
+              <input type="text" name="lastName" placeholder="<%= t('contact.placeholderLastName') %>" value="<%= typeof formData !== 'undefined' ? formData.lastName || '' : '' %>" required/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label><%= t('contact.emailAddress') %></label>
+            <input type="email" name="email" placeholder="<%= t('contact.placeholderEmail') %>" value="<%= typeof formData !== 'undefined' ? formData.email || '' : '' %>" required/>
+          </div>
+          <div class="form-group">
+            <label><%= t('contact.phoneNumber') %></label>
+            <input type="tel" name="phone" placeholder="<%= t('contact.placeholderPhone') %>" value="<%= typeof formData !== 'undefined' ? formData.phone || '' : '' %>"/>
+          </div>
+          <div class="form-group">
+            <label><%= t('contact.interestedIn') %></label>
+            <select name="interest">
+              <option value=""><%= t('contact.selectCategory') %></option>
+              <option><%= t('contact.interestBuilding') %></option>
+              <option><%= t('contact.interestHeating') %></option>
+              <option><%= t('contact.interestConstruction') %></option>
+              <option><%= t('contact.interestDelivery') %></option>
+              <option><%= t('contact.interestOther') %></option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label><%= t('contact.message') %></label>
+            <textarea name="message" placeholder="<%= t('contact.placeholderMessage') %>" required><%= typeof formData !== 'undefined' ? formData.message || '' : '' %></textarea>
+          </div>
+          <button type="submit" class="form-submit"><%= t('contact.sendButton') %></button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

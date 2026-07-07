@@ -1,0 +1,74 @@
+<%- include('partials/head', { pageTitle: material.name }) %>
+
+<section class="page-header">
+  <div class="container">
+    <span class="section-tag"><%= material.category ? material.category.name : '' %></span>
+    <h1 class="section-title"><%= material.name %></h1>
+    <div class="section-line"></div>
+  </div>
+</section>
+
+<section id="material-detail">
+  <div class="container" style="display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start;">
+    <div class="about-img-box" style="aspect-ratio: 4/3;">
+      <% if (material.imageUrl) { %>
+        <img id="mainMaterialImage" src="<%= material.imageUrl %>" alt="<%= material.name %>" class="about-img">
+      <% } else { %>
+        <svg width="140" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+      <% } %>
+    </div>
+
+    <div>
+      <p style="font-size: 1.0625rem; line-height: 1.8; color: var(--charcoal-700); margin-bottom: 24px;">
+        <%= material.description %>
+      </p>
+
+      <span class="product-tag"><%= material.inStock ? t('home.inStock') : t('home.inquire') %></span>
+
+      <div style="margin-top: 32px;">
+        <a href="/contact" class="btn-primary"><%= t('home.getQuote') %></a>
+        <a href="/materials" class="btn-secondary" style="margin-left: 12px; color: var(--charcoal-800); border-color: var(--border);"><%= t('home.viewAllMaterials') %></a>
+      </div>
+    </div>
+  </div>
+
+  <% if (material.images && material.images.length > 0) { %>
+    <div class="container" style="margin-top: 64px;">
+      <span class="section-tag"><%= t('materials.galleryTag') %></span>
+      <h2 class="section-title" style="font-size: 1.5rem;"><%= t('materials.galleryTitle') %></h2>
+      <div class="section-line"></div>
+
+      <div class="gallery-grid">
+        <% if (material.imageUrl) { %>
+          <div class="gallery-item" onclick="setMainImage('<%= material.imageUrl %>')" style="cursor: pointer;">
+            <img src="<%= material.imageUrl %>" alt="<%= material.name %> - cover">
+          </div>
+        <% } %>
+        <% material.images.forEach(function(img) { %>
+          <div class="gallery-item" onclick="setMainImage('<%= img.imageUrl %>')" style="cursor: pointer;">
+            <img src="<%= img.imageUrl %>" alt="<%= material.name %>">
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  <% } %>
+</section>
+
+<div id="lightbox" style="display:none; position:fixed; inset:0; background:rgba(21,19,15,0.92); z-index:2000; align-items:center; justify-content:center; cursor:zoom-out;" onclick="closeLightbox()">
+  <img id="lightboxImg" src="" alt="" style="max-width:90%; max-height:85%; border-radius:4px; box-shadow: var(--shadow-lg);">
+</div>
+
+<script>
+  function setMainImage(url) {
+    var lightbox = document.getElementById('lightbox');
+    var lightboxImg = document.getElementById('lightboxImg');
+    lightboxImg.src = url;
+    lightbox.style.display = 'flex';
+  }
+
+  function closeLightbox() {
+    document.getElementById('lightbox').style.display = 'none';
+  }
+</script>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,47 @@
+<%- include('partials/head', { pageTitle: t('meta.materialsTitle') }) %>
+
+<div class="page-header">
+  <div class="container">
+    <span class="section-tag"><%= t('materials.tag') %></span>
+    <h2 class="section-title"><%= t('materials.title') %></h2>
+    <div class="section-line"></div>
+    <p class="section-intro" style="color: var(--slate-400);"><%= t('materials.intro') %></p>
+  </div>
+</div>
+
+<section>
+  <div class="container">
+    <% categories.forEach(category => { %>
+      <% if (category.materials.length > 0) { %>
+        <div class="category-section">
+          <h3 class="category-heading"><%= category.name %></h3>
+          <div class="products-grid">
+            <% category.materials.forEach(material => { %>
+              <div class="product-card">
+                <div class="product-img">
+                  <div class="product-img-bg" style="<%= material.imageUrl ? `background-image: url('${material.imageUrl}')` : '' %>">
+                    <% if (!material.imageUrl) { %>
+                      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+                    <% } %>
+                  </div>
+                  <div class="product-overlay"><span><%= t('materials.inquire') %></span></div>
+                </div>
+                <div class="product-info">
+                  <h3><%= material.name %></h3>
+                  <p><%= material.description %></p>
+                  <span class="product-tag"><%= material.inStock ? t('materials.inStock') : t('materials.contactAvailability') %></span>
+                </div>
+              </div>
+            <% }) %>
+          </div>
+        </div>
+      <% } %>
+    <% }) %>
+
+    <% if (categories.every(c => c.materials.length === 0)) { %>
+      <p class="section-intro"><%= t('materials.empty') %></p>
+    <% } %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

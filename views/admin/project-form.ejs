@@ -1,0 +1,59 @@
+<%- include('partials/adminHead', { pageTitle: (project ? 'Edit' : 'Add') + ' Project – Admin' }) %>
+
+<h2 class="section-title" style="font-size:1.8rem;"><%= project ? 'Edit Project' : 'Add Project' %></h2>
+<div class="section-line"></div>
+
+<div class="admin-card">
+  <form method="POST" action="<%= project ? '/admin/projects/' + project.id + '/edit' : '/admin/projects/new' %>" enctype="multipart/form-data">
+    <h3 style="margin: 0 0 12px; font-size: 1rem; color: #888;">English (required)</h3>
+    <div class="form-group">
+      <label>Title</label>
+      <input type="text" name="title" value="<%= project ? project.title : '' %>" required/>
+    </div>
+    <div class="form-group">
+      <label>Description</label>
+      <textarea name="description" required><%= project ? project.description : '' %></textarea>
+    </div>
+
+    <h3 style="margin: 24px 0 12px; font-size: 1rem; color: #888;">Macedonian (optional)</h3>
+    <div class="form-group">
+      <label>Title (MK)</label>
+      <input type="text" name="titleMk" value="<%= project && project.titleMk ? project.titleMk : '' %>"/>
+    </div>
+    <div class="form-group">
+      <label>Description (MK)</label>
+      <textarea name="descriptionMk"><%= project && project.descriptionMk ? project.descriptionMk : '' %></textarea>
+    </div>
+
+    <h3 style="margin: 24px 0 12px; font-size: 1rem; color: #888;">Albanian (optional)</h3>
+    <div class="form-group">
+      <label>Title (SQ)</label>
+      <input type="text" name="titleSq" value="<%= project && project.titleSq ? project.titleSq : '' %>"/>
+    </div>
+    <div class="form-group">
+      <label>Description (SQ)</label>
+      <textarea name="descriptionSq"><%= project && project.descriptionSq ? project.descriptionSq : '' %></textarea>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Location</label>
+        <input type="text" name="location" placeholder="e.g. Tetovo" value="<%= project && project.location ? project.location : '' %>"/>
+      </div>
+      <div class="form-group">
+        <label>Completed Date</label>
+        <input type="date" name="completedAt" value="<%= project && project.completedAt ? project.completedAt.toISOString().split('T')[0] : '' %>"/>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Image</label>
+      <input type="file" name="image" accept="image/*"/>
+      <% if (project && project.imageUrl) { %>
+        <p style="font-size:0.85rem; color:#888; margin-top:6px;">Current image: <%= project.imageUrl %></p>
+      <% } %>
+    </div>
+    <button type="submit" class="form-submit"><%= project ? 'Save Changes' : 'Add Project' %></button>
+  </form>
+</div>
+
+<%- include('partials/adminFooter') %>

@@ -1,0 +1,87 @@
+<%- include('partials/adminHead', { pageTitle: (material ? 'Edit' : 'Add') + ' Material – Admin' }) %>
+
+<h2 class="section-title" style="font-size:1.8rem;"><%= material ? 'Edit Material' : 'Add Material' %></h2>
+<div class="section-line"></div>
+
+<div class="admin-card">
+  <form method="POST" action="<%= material ? '/admin/materials/' + material.id + '/edit' : '/admin/materials/new' %>" enctype="multipart/form-data">
+    <div class="form-group">
+      <label>Category</label>
+      <select name="categoryId" required>
+        <% categories.forEach(cat => { %>
+          <option value="<%= cat.id %>" <%= material && material.categoryId === cat.id ? 'selected' : '' %>><%= cat.name %></option>
+        <% }) %>
+      </select>
+    </div>
+
+    <h3 style="margin: 24px 0 12px; font-size: 1rem; color: #888;">English (required)</h3>
+    <div class="form-group">
+      <label>Name</label>
+      <input type="text" name="name" value="<%= material ? material.name : '' %>" required/>
+    </div>
+    <div class="form-group">
+      <label>Description</label>
+      <textarea name="description" required><%= material ? material.description : '' %></textarea>
+    </div>
+
+    <h3 style="margin: 24px 0 12px; font-size: 1rem; color: #888;">Macedonian (optional)</h3>
+    <div class="form-group">
+      <label>Name (MK)</label>
+      <input type="text" name="nameMk" value="<%= material && material.nameMk ? material.nameMk : '' %>"/>
+    </div>
+    <div class="form-group">
+      <label>Description (MK)</label>
+      <textarea name="descriptionMk"><%= material && material.descriptionMk ? material.descriptionMk : '' %></textarea>
+    </div>
+
+    <h3 style="margin: 24px 0 12px; font-size: 1rem; color: #888;">Albanian (optional)</h3>
+    <div class="form-group">
+      <label>Name (SQ)</label>
+      <input type="text" name="nameSq" value="<%= material && material.nameSq ? material.nameSq : '' %>"/>
+    </div>
+    <div class="form-group">
+      <label>Description (SQ)</label>
+      <textarea name="descriptionSq"><%= material && material.descriptionSq ? material.descriptionSq : '' %></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Cover Image</label>
+      <input type="file" name="image" accept="image/*"/>
+      <% if (material && material.imageUrl) { %>
+        <p style="font-size:0.85rem; color:#888; margin-top:6px;">Current image: <%= material.imageUrl %></p>
+      <% } %>
+    </div>
+
+    <div class="form-group">
+      <label>Additional Gallery Photos</label>
+      <input type="file" name="images" accept="image/*" multiple/>
+      <p style="font-size:0.8rem; color:#888; margin-top:6px;">You can select multiple files at once. These are added to the gallery — they won't replace existing photos.</p>
+    </div>
+
+    <% if (material && material.images && material.images.length > 0) { %>
+      <div class="form-group">
+        <label>Current Gallery Photos</label>
+        <div style="display:flex; flex-wrap:wrap; gap:14px; margin-top:8px;">
+          <% material.images.forEach(function(img) { %>
+            <div style="position:relative; width:120px;">
+              <img src="<%= img.imageUrl %>" alt="Gallery photo" style="width:120px; height:90px; object-fit:cover; border-radius:6px; border:1px solid var(--border);"/>
+              <form method="POST" action="/admin/materials/<%= material.id %>/images/<%= img.id %>/delete" style="margin-top:6px;" onsubmit="return confirm('Delete this photo?');">
+                <button type="submit" class="btn-small btn-delete" style="width:100%;">Delete</button>
+              </form>
+            </div>
+          <% }) %>
+        </div>
+      </div>
+    <% } %>
+
+    <div class="form-group">
+      <label style="display:flex; align-items:center; gap:8px; text-transform:none;">
+        <input type="checkbox" name="inStock" style="width:auto;" <%= !material || material.inStock ? 'checked' : '' %>/>
+        In Stock
+      </label>
+    </div>
+    <button type="submit" class="form-submit"><%= material ? 'Save Changes' : 'Add Material' %></button>
+  </form>
+</div>
+
+<%- include('partials/adminFooter') %>

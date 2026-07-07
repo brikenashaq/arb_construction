@@ -1,0 +1,46 @@
+<%- include('partials/head', { pageTitle: t('meta.projectsTitle') }) %>
+
+<div class="page-header">
+  <div class="container">
+    <span class="section-tag"><%= t('projects.tag') %></span>
+    <h2 class="section-title"><%= t('projects.title') %></h2>
+    <div class="section-line"></div>
+    <p class="section-intro" style="color: var(--slate-400);"><%= t('projects.intro') %></p>
+  </div>
+</div>
+
+<section>
+  <div class="container">
+    <div class="projects-grid">
+      <% projects.forEach(project => { %>
+        <div class="project-card">
+          <div class="product-img">
+            <div class="product-img-bg" style="<%= project.imageUrl ? `background-image: url('${project.imageUrl}')` : '' %>">
+              <% if (!project.imageUrl) { %>
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="1.5"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+              <% } %>
+            </div>
+            <div class="product-overlay"><span><%= t('projects.viewProject') %></span></div>
+          </div>
+          <div class="product-info">
+            <h3><%= project.title %></h3>
+            <p><%= project.description %></p>
+            <% if (project.location || project.completedAt) { %>
+              <div class="project-meta">
+                <% if (project.location) { %><%= project.location %><% } %>
+                <% if (project.location && project.completedAt) { %> · <% } %>
+                <% if (project.completedAt) { %><%= project.completedAt.getFullYear() %><% } %>
+              </div>
+            <% } %>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+
+    <% if (projects.length === 0) { %>
+      <p class="section-intro"><%= t('projects.empty') %></p>
+    <% } %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

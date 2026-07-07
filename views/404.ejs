@@ -1,0 +1,11 @@
+<%- include('partials/head', { pageTitle: t('meta.notFoundTitle') }) %>
+
+<section style="min-height: 60vh; display:flex; align-items:center; justify-content:center; text-align:center; padding-top: 120px;">
+  <div class="container">
+    <h1 class="section-title"><%= t('notFound.title') %></h1>
+    <p class="section-intro" style="margin: 0 auto 24px;"><%= t('notFound.message') %></p>
+    <a href="/" class="btn-primary"><%= t('notFound.backHome') %></a>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

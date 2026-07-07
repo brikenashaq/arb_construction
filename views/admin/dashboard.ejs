@@ -1,0 +1,28 @@
+<%- include('partials/adminHead', { pageTitle: 'Dashboard – Admin' }) %>
+
+<h2 class="section-title" style="font-size:1.8rem;">Dashboard</h2>
+<div class="section-line"></div>
+
+<div class="admin-card">
+  <p style="font-size:1rem; line-height:1.7; color:#555;">
+    Welcome to the ARB Construction admin panel. From here you can manage materials,
+    showcase completed projects, and view messages from the contact form.
+  </p>
+</div>
+
+<div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:20px;">
+  <div class="admin-card" style="text-align:center;">
+    <div style="font-size:2.2rem; font-weight:700; color:var(--red); font-family:var(--font-heading);"><%= materialCount %></div>
+    <div style="color:#888; font-size:0.85rem; text-transform:uppercase; letter-spacing:1px;">Materials Listed</div>
+  </div>
+  <div class="admin-card" style="text-align:center;">
+    <div style="font-size:2.2rem; font-weight:700; color:var(--red); font-family:var(--font-heading);"><%= projectCount %></div>
+    <div style="color:#888; font-size:0.85rem; text-transform:uppercase; letter-spacing:1px;">Projects Showcased</div>
+  </div>
+  <div class="admin-card" style="text-align:center;">
+    <div style="font-size:2.2rem; font-weight:700; color:var(--red); font-family:var(--font-heading);"><%= unreadCount %></div>
+    <div style="color:#888; font-size:0.85rem; text-transform:uppercase; letter-spacing:1px;">Unread Messages</div>
+  </div>
+</div>
+
+<%- include('partials/adminFooter') %>

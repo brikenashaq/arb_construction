@@ -1,0 +1,25 @@
+<%- include('partials/adminHead', { pageTitle: 'Messages – Admin' }) %>
+
+<h2 class="section-title" style="font-size:1.8rem;">Messages</h2>
+<div class="section-line"></div>
+
+<% messages.forEach(msg => { %>
+  <div class="admin-card" style="<%= msg.isRead ? '' : 'border-left: 4px solid var(--red);' %>">
+    <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+      <strong><%= msg.firstName %> <%= msg.lastName %></strong>
+      <span style="color:#888; font-size:0.85rem;"><%= msg.createdAt.toLocaleString() %></span>
+    </div>
+    <p style="font-size:0.9rem; color:#666; margin-bottom:8px;">
+      <a href="mailto:<%= msg.email %>"><%= msg.email %></a>
+      <% if (msg.phone) { %> · <%= msg.phone %><% } %>
+      <% if (msg.interest) { %> · Interested in: <%= msg.interest %><% } %>
+    </p>
+    <p style="font-size:0.95rem; line-height:1.6;"><%= msg.message %></p>
+  </div>
+<% }) %>
+
+<% if (messages.length === 0) { %>
+  <div class="admin-card"><p style="color:#888;">No messages yet.</p></div>
+<% } %>
+
+<%- include('partials/adminFooter') %>

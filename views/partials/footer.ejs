@@ -1,0 +1,38 @@
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">ARB <span>Construction</span></div>
+        <p><%= t('footer.tagline') %></p>
+      </div>
+      <div class="footer-col">
+        <h4><%= t('footer.quickLinks') %></h4>
+        <ul>
+          <li><a href="/#home"><%= t('nav.home') %></a></li>
+          <li><a href="/#about"><%= t('footer.aboutUs') %></a></li>
+          <li><a href="/materials"><%= t('nav.materials') %></a></li>
+          <li><a href="/projects"><%= t('nav.projects') %></a></li>
+          <li><a href="/contact"><%= t('nav.contact') %></a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4><%= t('footer.materialsCol') %></h4>
+        <ul>
+          <li><a href="/materials"><%= t('footer.buildingMaterials') %></a></li>
+          <li><a href="/materials"><%= t('footer.heatingPellets') %></a></li>
+          <li><a href="/materials"><%= t('footer.insulationFacades') %></a></li>
+          <li><a href="/materials"><%= t('footer.toolsHardware') %></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <%= new Date().getFullYear() %> ARB Construction MK. <%= t('footer.rights') %></span>
+      <span><a href="/admin/login"><%= t('footer.admin') %></a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/main.js"></script>
+</body>
+</html>
