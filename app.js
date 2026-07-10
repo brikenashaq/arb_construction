@@ -5,6 +5,7 @@ const path = require('path');
 
 const publicRoutes = require('./routes/public');
 const adminRoutes = require('./routes/admin');
+const chatRoutes = require('./routes/chatRoutes');
 const { i18nMiddleware } = require('./middleware/i18n');
 
 const app = express();
@@ -38,6 +39,7 @@ app.use((req, res, next) => {
 // --- Routes ---
 app.use('/', publicRoutes);
 app.use('/admin', adminRoutes);
+app.use('/api', chatRoutes);
 
 // --- 404 handler ---
 app.use((req, res) => {

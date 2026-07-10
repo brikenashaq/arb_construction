@@ -106,6 +106,7 @@
     "interestConstruction": "Ndërtim shtëpie",
     "interestDelivery": "Shërbim dorëzimi",
     "interestOther": "Tjetër",
+    "inquireAbout": "Jam i interesuar të mësoj më shumë për:",
     "errors": {
       "firstName": "Emri është i detyrueshëm.",
       "lastName": "Mbiemri është i detyrueshëm.",

@@ -91,8 +91,10 @@ async function showProjects(req, res, next) {
   }
 }
 
+// GET /contact - contact page (empty form, or pre-filled from a material inquiry)
 function showContact(req, res) {
-  res.render('contact', {});
+  const materialName = req.query.material || null;
+  res.render('contact', { prefillMaterial: materialName });
 }
 
 const contactValidationRules = [

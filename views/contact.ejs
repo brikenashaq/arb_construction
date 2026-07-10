@@ -96,7 +96,7 @@
           </div>
           <div class="form-group">
             <label><%= t('contact.message') %></label>
-            <textarea name="message" placeholder="<%= t('contact.placeholderMessage') %>" required><%= typeof formData !== 'undefined' ? formData.message || '' : '' %></textarea>
+            <textarea name="message" placeholder="<%= t('contact.placeholderMessage') %>" required><%- typeof formData !== 'undefined' && formData.message ? formData.message : (typeof prefillMaterial !== 'undefined' && prefillMaterial ? t('contact.inquireAbout') + ' ' + prefillMaterial : '') %></textarea>
           </div>
           <button type="submit" class="form-submit"><%= t('contact.sendButton') %></button>
         </form>

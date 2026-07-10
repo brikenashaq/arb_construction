@@ -106,6 +106,7 @@
     "interestConstruction": "Градење на куња",
     "interestDelivery": "Услуга за достава",
     "interestOther": "Друго",
+    "inquireAbout": "Ме интересира да дознаам повеќе за:",
     "errors": {
       "firstName": "Името е задолжително.",
       "lastName": "Презимето е задолжително.",

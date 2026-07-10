@@ -17,7 +17,7 @@
           <h3 class="category-heading"><%= category.name %></h3>
           <div class="products-grid">
             <% category.materials.forEach(material => { %>
-              <div class="product-card">
+              <a href="/contact?material=<%= encodeURIComponent(material.name) %>" class="product-card" style="text-decoration: none; color: inherit; display: block;">
                 <div class="product-img">
                   <div class="product-img-bg" style="<%= material.imageUrl ? `background-image: url('${material.imageUrl}')` : '' %>">
                     <% if (!material.imageUrl) { %>
@@ -31,7 +31,7 @@
                   <p><%= material.description %></p>
                   <span class="product-tag"><%= material.inStock ? t('materials.inStock') : t('materials.contactAvailability') %></span>
                 </div>
-              </div>
+              </a>
             <% }) %>
           </div>
         </div>
